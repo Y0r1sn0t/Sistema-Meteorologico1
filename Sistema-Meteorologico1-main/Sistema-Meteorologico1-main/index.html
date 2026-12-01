@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estação Meteorológica</title>
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="logo">🌤️</div>
+
+        <div>
+            <h1>Estação Meteorológica</h1>
+            <p>Central de monitoramento ambiental</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <nav class="abas">
+
+            <button class="aba ativa"
+                id="btn-arduino"
+                onclick="mostrarAba('arduino')">
+                <span>🔌</span>
+                Arduino
+            </button>
+
+            <button class="aba"
+                id="btn-meteorologia"
+                onclick="mostrarAba('meteorologia')">
+                <span>🌎</span>
+                Meteorologia
+            </button>
+
+        </nav>
+
+        <!-- ABA ARDUINO -->
+
+        <section id="arduino" class="painel painel-arduino">
+
+            <div class="titulo-painel">
+                <h2>Monitoramento local</h2>
+                <p>Informações coletadas diretamente pelos sensores.</p>
+                <span class="status">● Sensores físicos</span>
+            </div>
+
+            <div class="gauges">
+
+                <div class="gauge-card">
+                    <div class="icone">🌡️</div>
+                    <h3>Temperatura</h3>
+
+                    <canvas
+                        id="an_gauge_1"
+                        data-title="Temperatura"
+                        data-units="°C"
+                        width="300"
+                        height="300"
+                        data-major-ticks="-20 -10 0 10 20 30 40 50 60 70"
+                        data-type="canv-gauge"
+                        data-min-value="-20"
+                        data-max-value="70"
+                        data-highlights="-20 0 #4D89F2, 0 10 #25B8D9, 10 30 #0BB950, 30 40 #cc5, 40 70 #f33">
+                    </canvas>
+
+                </div>
+
+                <div class="gauge-card">
+                    <div class="icone">💧</div>
+                    <h3>Umidade do ar</h3>
+
+                    <canvas
+                        id="an_gauge_2"
+                        data-title="Umidade"
+                        data-units="%"
+                        width="300"
+                        height="300"
+                        data-major-ticks="0 10 20 30 40 50 60 70 80 90"
+                        data-type="canv-gauge"
+                        data-min-value="0"
+                        data-max-value="90"
+                        data-highlights="0 12 #ff0000, 12 20 #ff4500, 20 30 #ffff00, 30 40 #90ee90, 40 60 #00bfff, 60 90 #0000ff">
+                    </canvas>
+
+                </div>
+
+                <div class="gauge-card">
+                    <div class="icone">🌬️</div>
+                    <h3>Velocidade do vento</h3>
+
+                    <canvas
+                        id="an_gauge_3"
+                        data-title="Vento"
+                        data-units="Km/h"
+                        width="300"
+                        height="300"
+                        data-major-ticks="0 10 20 30 40 50 60 70 80 90"
+                        data-type="canv-gauge"
+                        data-min-value="0"
+                        data-max-value="90"
+                        data-highlights="0 20 #00ff00, 20 40 #0000ff, 40 60 #ff0000, 60 90 #a47dab">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABA METEOROLOGIA -->
+
+        <section id="meteorologia"
+            class="painel painel-meteorologia"
+            style="display:none">
+
+            <div class="titulo-painel">
+                <h2>Monitoramento meteorológico</h2>
+                <p>Informações obtidas através de serviços meteorológicos online.</p>
+                <span class="status">● Dados externos</span>
+            </div>
+
+            <div class="gauges">
+
+                <div class="gauge-card">
+                    <div class="icone">🌡️</div>
+                    <h3>Temperatura</h3>
+
+                        <canvas
+        id="met_gauge_1"
+         data-title="Temperatura"
+         data-units="°C"
+         width="300"
+         height="300"
+             data-type="canv-gauge"
+          data-min-value="-20"
+          data-max-value="70"
+       data-major-ticks="-20 -10 0 10 20 30 40 50 60 70"
+       data-highlights="-20 0 #4D89F2, 0 10 #25B8D9, 10 30 #0BB950, 30 40 #cc5, 40 70 #f33">
+</canvas>
+
+                </div>
+
+                <div class="gauge-card">
+                    <div class="icone">💧</div>
+                    <h3>Umidade do ar</h3>
+
+                    <canvas
+    id="met_gauge_2"
+    data-title="Umidade"
+    data-units="%"
+    width="300"
+    height="300"
+    data-type="canv-gauge"
+    data-min-value="0"
+    data-max-value="90"
+    data-major-ticks="0 10 20 30 40 50 60 70 80 90"
+   data-highlights="0 12 #ff0000, 12 20 #ff4500, 20 30 #ffff00, 30 40 #90ee90, 40 60 #00bfff, 60 90 #0000ff">
+</canvas>
+
+                </div>
+
+                <div class="gauge-card">
+                    <div class="icone">🌬️</div>
+                    <h3>Velocidade do vento</h3>
+
+                    <canvas
+    id="met_gauge_3"
+    data-title="Vento"
+    data-units="Km/h"
+    width="300"
+    height="300"
+    data-type="canv-gauge"
+    data-min-value="0"
+    data-max-value="90"
+    data-major-ticks="0 10 20 30 40 50 60 70 80 90"
+    data-highlights="0 20 #00ff00, 20 40 #0000ff, 40 60 #ff0000, 60 90 #a47dab">
+</canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p id="datetime"></p>
+        <p>Estação Meteorológica | Sistema de monitoramento</p>
+    </footer>
+
+    <script src="js/gauge.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
